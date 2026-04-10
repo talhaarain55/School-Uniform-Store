@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1Uniform Outlet - Official Store</title>
+
+    <link rel="stylesheet" href="st.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Basic Resets & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: white;
+            color: #ff9933;
+            overflow-x: hidden;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background-color: #000;
+            color: #ff9933; /* Orange brand color */
+            text-align: center;
+            align-items: center;
+            padding: 10px 20px;
+            position: relative;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            height: 75px;
+            
+        }
+
+        .banner-text {
+            font-weight: 700;
+        }
+
+        .close-banner {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        /* Header / Navigation */
+        .main-header {
+            background-color: #fff;
+            /* Semi-transparent background */
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 50px;
+            transition: background-color 0.3s ease;
+        }
+
+        .main-header.scrolled {
+            background-color: rgba(128, 128, 128, 0.331);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo-container {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .nav-link {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+            font-weight: bold;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ff9933;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #000;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: #ff9933;
+        }
+
+        /* Hero Section with Slider */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+            width: 80%;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            animation: fadeInScale 1s ease-in-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-top: -10px;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in-out 0.5s both;
+        }
+
+        .cta-buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: slideInUp 1s ease-in-out 0.8s both;
+        }
+
+        .cta-button {
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .primary-cta {
+            background-color: #ff9933;
+            color: #000;
+        }
+
+        .secondary-cta {
+            background-color: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+        }
+
+        .now-open-image {
+            width: 400px;
+            animation: slideInUp 1s ease-in-out 0.8s both;
+        }
+
+        /* Slider Navigation Arrows */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 3;
+            transition: background-color 0.3s;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .slider-arrow.left {
+            left: 20px;
+            border-radius: 50%;
+        }
+
+        .slider-arrow.right {
+            right: 20px;
+            border-radius: 50%;
+        }
+
+        .scroll-down-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            text-align: center;
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        .scroll-down-indicator i {
+            font-size: 2rem;
+        }
+
+        /* Floating Buttons */
+        .floating-buttons-left {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .share-btn, .whatsapp-btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .share-btn {
+            padding: 15px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            height: 120px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .whatsapp-container {
+            position: relative;
+        }
+
+        .whatsapp-btn {
+            writing-mode: horizontal-tb;
+            height: 50px;
+            width: 50px;
+            background: #25D366;
+            border: none;
+            border-radius: 0 10px 10px 0;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 10px;
+            background: #fff;
+            color: #000;
+            padding: 10px 15px;
+            border-radius: 5px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .whatsapp-container:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+        }
+
+        .share-btn:hover, .whatsapp-btn:hover {
+            background: #ff9933;
+            transform: translateX(5px);
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1220px;
+            width: 100%;
+            margin-left: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 400px; /* Adjust height as needed */
+            object-fit: cover; /* This is key to making the image fill the container */
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05); /* Slight zoom effect on hover */
+        }
+
+        /* Overlay for darkening the image and better text readability */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+            transition: background 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .card:hover::after {
+            background: rgba(0, 0, 0, 0.3); /* Lighter overlay on hover */
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #fff;
+            z-index: 2; /* Ensure text is above the overlay */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .card-title {
+                font-size: 1.5rem;
+            }
+            .card-subtitle {
+                font-size: 0.9rem;
+            }
+            .card-image {
+                height: 300px;
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Product Cards */
+
+
+        /* Latest Product */
+        .latest-products {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .latest-products h2 {
+            margin-bottom: 10px;
+            font-size: xx-large;
+        }
+
+        .latest-products p {
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .product-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 70px;
+            padding-bottom: 10px;
+        }
+
+        .product-card {
+            flex: 0 0 250px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            position: relative;
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 350px;
+            transition: 0.3s ease;
+        }
+
+        .product-card .discount {
+            position: absolute;
+            top: 55px;
+            right: 10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 10px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .latest-products button.prev,
+        .latest-products button.next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #000;
+            color: white;
+            border: none;
+            font-size: 24px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .latest-products button.prev {
+            left: 0;
+        }
+        .latest-products button.next {
+            right: 0;
+        }
+        .product-card img:hover {
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <p class="banner-text">Best Quality & Price Guaranteed</p>
+        <button class="close-banner">&times;</button>
+    </div>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+            </div>
+            <div class="logo-container">
+                <img src="letter-a-and-g-combination-monogram-logo-design-2HEWNMD.jpg" alt="A1Uniform Logo" class="logo">
+            </div>
+            <div class="nav-right">
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+                <div class="nav-icons">
+                    <button class="icon-btn"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn"><i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="slider-container">
+            <div class="slide active">
+                <img src="interior-clothing-store-with-stylish-merchandise-racks-fashionable-brand-design-casual-wear-modern-boutique-empty-fashion-showroom-shopping-centre-with-elegant-merchandise.jpg" alt="Slide 1: YoUniform Outlet">
+                <div class="slide-content">
+                    <h1 class="hero-title">A1Uniform Outlet</h1>
+                    <div class="now-open-container">
+                        <img src="" alt="NOW OPEN" class="now-open-image">
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="products.html" class="cta-button primary-cta">Shop Now</a>
+                        <a href="aboutus.html" class="cta-button secondary-cta">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide">
+                <img src="pexels-freestockpro-2831794.jpg" alt="Slide 2: Back to School Collection">
+                <div class="slide-content">
+                    <h1 class="hero-title">Back to School</h1>
+                    <p class="hero-subtitle">Get the best uniforms and supplies</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="cta-button primary-cta">Browse School Wear</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide">
+                <img src="vecteezy_eyeglasses-with-books-on-the-wooden-table-soft-focus-flare_10719054.jpg" alt="">
+                <div class="slide-content">
+                    <h1 class="hero-title">Corporate Uniforms</h1>
+                    <p class="hero-subtitle">Professional and custom-designed</p>
+                    <div class="cta-buttons">
+                        <a href="#product-grid" class="cta-button primary-cta">Explore Options</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-arrow left" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-arrow right" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <div class="scroll-down-indicator">
+            <i class="fas fa-chevron-down"></i>
+            <span>Scroll</span>
+        </div>
+    </main>
+
+    <div class="floating-buttons-left">
+        <div class="whatsapp-container">
+            <button class="whatsapp-btn">
+                <i class="fas fa-comment-dots"></i>
+                <span class="notification-badge">1</span>
+            </button>
+            <div class="whatsapp-tooltip">Whatsapp us</div>
+        </div>
+    </div>
+    <div class="card-container">
+        <div class="card">
+            <img src="pexels-thirdman-8927026.jpg" alt="A kindergarten student" class="card-image">
+            <div class="card-content">
+                <h2 class="card-title">KINDERGARTEN</h2>
+                <p class="card-subtitle">(PRE-NURSERY TO KG-II)</p>
+            </div>
+        </div>
+            <div class="card">
+            <img src="pexels-yankrukov-8617637.jpg" alt="A primary school student with glasses smiling." class="card-image">
+            <div class="card-content">
+                <h2 class="card-title">PRIMARY</h2>
+                <p class="card-subtitle">(CLASS 1 TO 6)</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="pexels-chuotanhls-27114126.jpg" alt="Two secondary school students looking at a book together." class="card-image">
+            <div class="card-content">
+                <h2 class="card-title">SECONDARY</h2>
+                <p class="card-subtitle">(7 TO A-LEVELS/INTER.)</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-container">
+        <div class="card">
+            <img src="vecteezy_ai-generated-smiling-child-outdoors-happiness-in-autumn_39621217.jpg" alt="" class="card-image">
+            <div class="card-content">
+                <h2 class="card-title">Boys</h2>
+
+            </div>
+        </div>
+            <div class="card">
+            <img src="vecteezy_smiling-girl-in-school-uniform_54362909.jpg" alt="" class="card-image">
+            <div class="card-content">
+                <h2 class="card-title">Girls</h2>
+                
+            </div>
+        </div>
+            <div class="card">
+            <img src="vecteezy_schoolgirl-with-vivid-books-isolated_27547034.jpg" alt="" class="card-image">
+            <div class="card-content">
+                <h2 class="card-title">Accessories</h2>
+                
+            </div>
+        </div>
+        </div>
+
+
+        <section class="latest-products">
+    <h2>TOP SELLING PRODUCTS</h2>
+    <p>Export quality fabric and perfect sizes.</p>
+
+    <div class="product-slider">
+
+        <div class="product-card">
+            <div class="discount">-50%</div>
+            <img src="yellow-kids-school-sports-t-shirt-500x500.webp" alt="FPS Hoodie">
+            <div class="product-info">
+                <h3>Kids Sport Shirt</h3>
+                <p>from Rs. 1,000.00</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="discount">-50%</div>
+            <img src="666acf7a-d352-4188-a6ee-a00241d3d166.webp" alt="FPS Kids Trouser">
+            <div class="product-info">
+                <h3>Trouser For Boys</h3>
+                <p>from Rs. 2000.00</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="discount">-50%</div>
+            <img src="download.jpg" alt="FPS Bomber Jacket">
+            <div class="product-info">
+                <h3>Winter Coat For Boys & Girls</h3>
+                <p>from Rs. 1,850.00</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="360018s.webp" alt="FPS A-Levels Polo">
+            <div class="product-info">
+                <h3>Kids School Shoes Black</h3>
+                <p>from Rs. 2,650.00</p>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <img src="360018s.webp" alt="FPS A-Levels Polo">
+            <div class="product-info">
+                <h3>Kids School Shoes Black</h3>
+                <p>from Rs. 2,650.00</p>
+            </div>
+        </div>
+        
+        
+
+    </div>
+    
+
+    <button class="prev">&lt;</button>
+    <button class="next">&gt;</button>
+    </section>
+
+     <section class="slider">
+    <h2>Top Visited School</h2>
+    <div class="slider-container">
+
+      <div class="school-logo">
+        <span class="tooltip">APS</span>
+        <img src="download (1).png" alt="Army Public School" />
+      </div>
+
+      <div class="school-logo">
+        <span class="tooltip">AS</span>
+        <img src="images (1).jpg" alt="Allied School" />
+      </div>
+
+      <div class="school-logo">
+        <span class="tooltip">TE</span>
+        <img src="download.png" alt="The Educators" />
+      </div>
+
+      <div class="school-logo">
+        <span class="tooltip">TCS</span>
+        <img src="images.png" alt="City School" />
+      </div>
+
+      <div class="school-logo">
+        <span class="tooltip">MRS</span>
+        <img src="images (2).jpg" alt="Millennium Roots School" />
+      </div>
+
+    </div>
+  </section>
+  <!-- SHIPPING DETAILS -->
+   <section class="info-bar">
+  <div class="info-item">
+    <i class="fa fa-car"></i>
+    <div>
+      <h4>Shipping Charges</h4>
+      <p>150Rs. within Khi, 250Rs. Other cities*</p>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="fa fa-life-ring"></i>
+    <div>
+      <h4>Customer Support</h4>
+      <p>Mon to Fri, 9am to 6pm PST</p>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="fa fa-refresh"></i>
+    <div>
+      <h4>Track Your Order</h4>
+      <p>For quick updates</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+  <!-- footer -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <h2>A1uniforms</h2>
+      <p>Premium quality school uniforms </p>
+      <ul class="contact-info">
+        <li><i class="fa fa-map-marker"></i>Karachi,Pakistan</li>
+        <li><i class="fa fa-envelope"></i> info@a1uniforms.pk</li>
+        <li><i class="fa fa-phone"></i> +92 302 0023672</li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">My Account</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="contact.html">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-newsletter">
+      <h3>Subscribe</h3>
+      <p>Subscribe now to get more updates</p>
+      <form>
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 A1uniforms. All rights reserved.</p>
+  </div>
+</footer>
+
+        <script src="script.js"></script>
+</body>
+</html>
